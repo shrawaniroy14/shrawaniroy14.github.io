@@ -1,0 +1,583 @@
+<title>Shrawani's portfolio</title>
+<meta name="claude:search" content="Full-screen interactive slideshow portfolio of Shrawani, a computer science graduate and Walmart Global Tech resolution specialist moving into product management. Ten swipeable pages: cover, how she works, experience with education and certifications, numbers, routing case study, QA dashboard, data projects, all work summary, toolkit and a contact page. Also called a PM portfolio deck.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+/* Layout: one-screen app. Top bar with progress, a stage of full-height slides that slide sideways, bottom dot navigation. Dark-first, each slide takes one accent. */
+:root{
+  --bg:#0a1120; --bg2:#0f1a2e; --panel:#142138; --panel2:#1a2a46; --fg:#eef3ff; --muted:#92a5c6; --line:#2a3c5d;
+  --teal:#3fd0d8; --violet:#a28bff; --amber:#ffb454; --coral:#ff7164; --ink:#0a1120;
+  --f-display:'Space Grotesk',system-ui,sans-serif; --f-body:'Inter',system-ui,sans-serif; --f-mono:'JetBrains Mono',ui-monospace,monospace;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f3f6fc;--bg2:#e9eef8;--panel:#ffffff;--panel2:#eef2fa;--fg:#0f1b30;--muted:#586a87;--line:#d3dcec;--teal:#07808c;--violet:#5b3fd0;--amber:#b25f00;--coral:#c53a2d;--ink:#ffffff;color-scheme:light}}
+:root[data-theme="light"]{--bg:#f3f6fc;--bg2:#e9eef8;--panel:#ffffff;--panel2:#eef2fa;--fg:#0f1b30;--muted:#586a87;--line:#d3dcec;--teal:#07808c;--violet:#5b3fd0;--amber:#b25f00;--coral:#c53a2d;--ink:#ffffff;color-scheme:light}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{background:var(--bg);color:var(--fg);font:15px/1.55 var(--f-body);display:flex;flex-direction:column;overflow:hidden;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3,h4,p{margin:0}
+h1,h2,h3,h4{font-family:var(--f-display);line-height:1.08;text-wrap:balance}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.mono{font-family:var(--f-mono)}
+.kick{font:500 .72rem var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--a,var(--teal))}
+.muted{color:var(--muted)}
+.note{font:400 .72rem var(--f-mono);color:var(--muted)}
+
+/* glow backdrop */
+.fx{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.fx i{position:absolute;border-radius:50%;filter:blur(70px);opacity:.28}
+.fx i:nth-child(1){width:340px;height:340px;background:var(--teal);top:-120px;left:-80px;animation:drift 18s ease-in-out infinite alternate}
+.fx i:nth-child(2){width:300px;height:300px;background:var(--violet);bottom:-100px;right:-60px;animation:drift 22s ease-in-out infinite alternate-reverse}
+@keyframes drift{to{transform:translate(60px,40px)}}
+
+/* top bar */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
+.top{position:relative;z-index:5;padding-top:12px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.logo{display:flex;align-items:center;gap:10px;min-width:0}
+.logo b{width:30px;height:30px;border-radius:8px;background:var(--teal);color:var(--ink);display:grid;place-items:center;font:700 1rem var(--f-display);flex:0 0 auto}
+.logo span{font:500 .8rem var(--f-mono);color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top .r{display:flex;align-items:center;gap:10px}
+.count{font:500 .8rem var(--f-mono);font-variant-numeric:tabular-nums}
+.iconbtn{border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:6px 12px;font:500 .78rem var(--f-mono)}
+.prog{position:relative;z-index:5;height:3px;background:var(--line);border-radius:2px;margin-top:10px;overflow:hidden}
+.prog i{display:block;height:100%;width:11%;background:var(--teal);transition:width .35s ease}
+
+/* stage */
+.stage{position:relative;z-index:2;flex:1;min-height:0;margin-top:6px}
+.slide{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;opacity:0;transform:translateX(36px);pointer-events:none;visibility:hidden;transition:opacity .35s ease,transform .35s ease,visibility 0s .35s;padding:6px 2px 10px}
+.slide.on{opacity:1;transform:none;pointer-events:auto;visibility:visible;transition:opacity .35s ease,transform .35s ease}
+.slide.prev{transform:translateX(-36px)}
+.in{max-width:900px;min-height:100%;margin:0 auto;display:flex;flex-direction:column;justify-content:center;gap:16px;padding:6px 0}
+h2{font-size:clamp(1.7rem,6.2vw,2.8rem);letter-spacing:-.02em}
+.lead{color:var(--muted);max-width:60ch;font-size:1rem}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;min-width:0}
+.btn{border:1px solid var(--a,var(--teal));background:var(--a,var(--teal));color:var(--ink);padding:10px 18px;border-radius:10px;font-weight:600;font-size:.92rem}
+.btn.ghost{background:transparent;color:var(--fg);border-color:var(--line)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.seg{display:flex;gap:4px;background:var(--bg2);padding:4px;border-radius:10px;overflow-x:auto;scrollbar-width:none;max-width:100%}
+.seg button{flex:1 0 auto;border:0;background:none;padding:8px 14px;border-radius:7px;font-size:.82rem;font-weight:500;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--a,var(--teal));color:var(--ink)}
+.chip{font:500 .72rem var(--f-mono);padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:var(--panel2);color:var(--muted)}
+.chip.rep{border-color:var(--amber);color:var(--amber);background:color-mix(in srgb,var(--amber) 14%,transparent)}
+
+/* bottom nav */
+.nav{position:relative;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:10px;padding-block:10px 12px;padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
+.nav .arrow{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--panel);font-size:1.2rem;display:grid;place-items:center}
+.nav .arrow.go{background:var(--teal);border-color:var(--teal);color:var(--ink)}
+.nav .arrow:disabled{opacity:.3;cursor:default}
+.dots{display:flex;gap:7px;flex-wrap:wrap;justify-content:center}
+.dots button{width:10px;height:10px;border-radius:50%;border:0;background:var(--line);padding:0;transition:all .25s}
+.dots button[aria-current="true"]{background:var(--teal);width:26px;border-radius:6px}
+
+/* menu overlay */
+.menu{position:fixed;inset:0;z-index:40;background:color-mix(in srgb,var(--bg) 96%,transparent);overflow-y:auto;padding:calc(20px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-left,0px)) 28px}
+.menu .mi{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.mgrid button{text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:4px}
+.mgrid button b{font:700 1.05rem var(--f-display)}
+.mgrid button span{font:500 .7rem var(--f-mono);color:var(--muted)}
+.mgrid button[aria-current="true"]{border-color:var(--teal)}
+
+/* 1 cover */
+#s-cover .in{align-items:flex-start}
+.status{display:inline-flex;gap:8px;align-items:center;font:500 .75rem var(--f-mono);padding:5px 12px;border-radius:999px;background:color-mix(in srgb,var(--teal) 16%,transparent);color:var(--teal)}
+.status i{width:8px;height:8px;border-radius:50%;background:var(--teal);animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.25;transform:scale(1.5)}}
+.name{font:700 clamp(3.4rem,18vw,8rem)/.92 var(--f-display);letter-spacing:-.05em}
+.name em{color:var(--amber);font-style:normal}
+.role{font:500 clamp(1.1rem,4.4vw,1.7rem) var(--f-display);color:var(--muted);min-height:1.4em}
+.role span{color:var(--teal);transition:opacity .25s}
+.floaters{display:flex;flex-wrap:wrap;gap:8px}
+.floaters .chip{animation:bob 3.4s ease-in-out infinite}
+.floaters .chip:nth-child(2n){animation-delay:-1.2s}.floaters .chip:nth-child(3n){animation-delay:-2.1s}
+@keyframes bob{50%{transform:translateY(-6px)}}
+
+/* 2 about */
+.loop{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.lp{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;text-align:left;display:flex;flex-direction:column;gap:6px;transition:transform .2s,border-color .2s}
+.lp:hover{transform:translateY(-3px)}
+.lp b{font:700 1.15rem var(--f-display)}
+.lp span{font:500 .7rem var(--f-mono);color:var(--muted)}
+.lp[aria-pressed="true"]{border-color:var(--teal);background:color-mix(in srgb,var(--teal) 14%,var(--panel))}
+.detail{min-height:96px;border-left:3px solid var(--teal)}
+.detail h4{font-size:1.1rem;margin-bottom:6px}
+
+/* 3 numbers */
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+.tile{background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--violet);border-radius:14px;padding:14px;text-align:left;display:flex;flex-direction:column;gap:6px;min-height:132px;transition:transform .2s}
+.tile:hover{transform:translateY(-3px)}
+.tile.t{border-top-color:var(--teal)}
+.tile .num{font:700 clamp(1.9rem,8vw,2.6rem)/1 var(--f-display);font-variant-numeric:tabular-nums}
+.tile .lab{font-size:.82rem;color:var(--muted)}
+.tile .tap{font:500 .62rem var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--violet);margin-top:auto}
+.tile.flip{background:color-mix(in srgb,var(--violet) 14%,var(--panel))}
+
+/* diagrams */
+.dg{background:var(--bg2);border-radius:12px;padding:10px}
+.dg svg{display:block;width:100%;height:auto;max-width:520px;margin:0 auto}
+.dg text{font:500 10.5px var(--f-mono);fill:var(--fg)}
+.box{fill:var(--panel);stroke:var(--line);stroke-width:1.5}
+.ln{stroke:var(--muted);stroke-width:1.6;fill:none;opacity:.7}
+.bad{stroke:var(--amber);stroke-width:2.4;stroke-dasharray:5 4;fill:none}
+.good{stroke:var(--teal);stroke-width:2.6;fill:none}
+.step{font-size:.95rem;min-height:70px}
+.lensbox{background:color-mix(in srgb,var(--teal) 14%,transparent);border-radius:10px;padding:12px 14px;font-size:.92rem}
+
+/* 5 qa */
+.qa{display:flex;flex-direction:column;gap:10px}
+.qrow{display:grid;grid-template-columns:96px 1fr auto;gap:10px;align-items:center;font-size:.82rem}
+.runs{display:flex;gap:5px}
+.runs i{width:20px;height:20px;border-radius:5px;background:var(--teal)}
+.runs i.f{background:var(--coral)}
+.meter{height:10px;border-radius:5px;background:var(--line);overflow:hidden}
+.meter span{display:block;height:100%;background:var(--teal);transition:width .5s}
+.big{font:700 2.6rem/1 var(--f-display);font-variant-numeric:tabular-nums}
+
+/* 6 projects */
+.pipe{display:flex;flex-wrap:wrap;gap:10px}
+.stg{flex:1 1 120px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;text-align:left;display:flex;flex-direction:column;gap:3px;position:relative}
+.stg b{font-family:var(--f-display);font-size:.98rem}
+.stg span{font:500 .66rem var(--f-mono);color:var(--muted)}
+.stg[aria-pressed="true"]{border-color:var(--violet);background:color-mix(in srgb,var(--violet) 16%,var(--panel))}
+.stg::after{content:"→";position:absolute;right:-9px;top:50%;transform:translateY(-50%);color:var(--violet);font-weight:700;z-index:1}
+.stg:last-child::after{display:none}
+
+/* 7 roadmap */
+.acc{display:flex;flex-direction:column;gap:8px}
+.ai{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.ai.plan{border-style:dashed;border-color:var(--amber)}
+.ai>button{width:100%;background:none;border:0;text-align:left;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ai>button b{font:700 .98rem var(--f-display)}
+.ai>button span{font:500 .66rem var(--f-mono);color:var(--muted);white-space:nowrap}
+.ai .body{padding:0 14px 14px;font-size:.88rem;display:flex;flex-direction:column;gap:6px}
+.ai .body p b{color:var(--amber);font:500 .68rem var(--f-mono);letter-spacing:.06em;text-transform:uppercase}
+.st{font:500 .66rem var(--f-mono);padding:3px 8px;border-radius:999px;margin-right:6px}
+.st.s{background:color-mix(in srgb,var(--teal) 18%,transparent);color:var(--teal)}
+.st.p{background:color-mix(in srgb,var(--amber) 18%,transparent);color:var(--amber)}
+
+/* 8 tools */
+.tools{display:flex;flex-wrap:wrap;gap:8px}
+.tool{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:8px 14px;font:500 .82rem var(--f-mono);transition:transform .15s}
+.tool:hover{transform:translateY(-2px)}
+.tool[aria-pressed="true"]{background:var(--violet);border-color:var(--violet);color:var(--ink)}
+.tool.dim{opacity:.35}
+.where{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+
+/* 9 finale */
+.fact{background:linear-gradient(135deg,color-mix(in srgb,var(--amber) 20%,var(--panel)),var(--panel));border:1px solid var(--amber);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.fact h3{font-size:clamp(1.2rem,4.6vw,1.7rem)}
+.fact .tie{color:var(--amber);font-size:.9rem}
+.email{font:500 .9rem var(--f-mono);word-break:break-all;user-select:all}
+
+.xp{display:flex;flex-direction:column;gap:10px}
+.xi{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--teal);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:4px}
+.xi b{font:700 1rem var(--f-display)}
+.xi p{color:var(--muted);font-size:.9rem}
+.xi .btn{align-self:flex-start;margin-top:6px;padding:6px 12px;font-size:.8rem}
+.sg{display:flex;flex-direction:column;gap:8px}
+.sg .chips{display:flex;flex-wrap:wrap;gap:6px}
+@media (max-width:520px){.qrow{grid-template-columns:78px 1fr auto}.runs i{width:16px;height:16px}.stg::after{display:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.pkt{display:none}}
+</style>
+
+<div class="fx" aria-hidden="true"><i></i><i></i></div>
+
+<div class="top">
+  <div class="logo"><b>S</b><span id="ttl">Cover</span></div>
+  <div class="r"><span class="count" id="cnt">01 / 09</span><button class="iconbtn" id="menuBtn" type="button">Menu</button></div>
+</div>
+<div class="prog" aria-hidden="true"><i id="bar"></i></div>
+
+<div class="stage" id="stage">
+
+  <!-- 1 COVER -->
+  <section class="slide" id="s-cover" style="--a:var(--teal)"><div class="in">
+    <span class="status"><i></i>Open to product roles</span>
+    <h1 class="name">Shrawani<em>.</em></h1>
+    <p class="role">I am a <span id="role">resolution specialist</span></p>
+    <p class="lead">Walmart Global Tech, US People Services. I turn repeat user problems into product fixes, and this deck shows how.</p>
+    <div class="floaters"><span class="chip">Workday</span><span class="chip">ServiceNow</span><span class="chip">SQL</span><span class="chip">Python</span><span class="chip">Power BI</span><span class="chip">Code Puppy</span></div>
+    <div class="row"><button class="btn" type="button" data-go="next">Start the tour →</button><button class="btn ghost" type="button" data-go="menu">All pages</button></div>
+  </div></section>
+
+  <!-- 2 ABOUT -->
+  <section class="slide" id="s-about" style="--a:var(--teal)"><div class="in">
+    <span class="kick">02 · How I work</span>
+    <h2>Support showed me where products break.</h2>
+    <p class="lead">Tap each step to see what it looked like in my work.</p>
+    <div class="loop" id="loop">
+      <button class="lp" type="button" data-k="spot" aria-pressed="true"><b>Spot</b><span>repeat signals</span></button>
+      <button class="lp" type="button" data-k="trace" aria-pressed="false"><b>Trace</b><span>find the cause</span></button>
+      <button class="lp" type="button" data-k="escalate" aria-pressed="false"><b>Escalate</b><span>with evidence</span></button>
+      <button class="lp" type="button" data-k="measure" aria-pressed="false"><b>Measure</b><span>make it visible</span></button>
+    </div>
+    <div class="card detail" id="loopDetail"></div>
+  </div></section>
+
+  <!-- 3 EXPERIENCE -->
+  <section class="slide" id="s-experience" style="--a:var(--teal)"><div class="in">
+    <span class="kick">03 · Experience</span>
+    <h2>The full picture, in one place.</h2>
+    <div class="seg" id="xseg">
+      <button type="button" data-x="exp" aria-pressed="true">Experience</button>
+      <button type="button" data-x="edu" aria-pressed="false">Education</button>
+      <button type="button" data-x="cert" aria-pressed="false">Certifications</button>
+      <button type="button" data-x="skills" aria-pressed="false">Skills</button>
+    </div>
+    <div class="xp" id="xbody"></div>
+  </div></section>
+
+  <!-- 4 NUMBERS -->
+  <section class="slide" id="s-numbers" style="--a:var(--violet)"><div class="in">
+    <span class="kick">04 · By the numbers</span>
+    <h2>The scale of what I have worked with.</h2>
+    <p class="lead">Tap a tile to see where the number comes from.</p>
+    <div class="tiles" id="tiles"></div>
+  </div></section>
+
+  <!-- 4 ROUTING -->
+  <section class="slide" id="s-routing" style="--a:var(--teal)"><div class="in">
+    <span class="kick">05 · Case 01 · Routing</span>
+    <h2>Canadian candidates kept reaching the US team.</h2>
+    <div class="dg">
+      <div class="seg" id="vseg" style="margin-bottom:8px">
+        <button type="button" data-v="before" aria-pressed="true">Before</button>
+        <button type="button" data-v="after" aria-pressed="false">Intended routing</button>
+      </div>
+      <svg viewBox="0 0 324 190" role="img" aria-label="Call routing diagram">
+        <rect class="box" x="6" y="26" width="84" height="36" rx="6"/><text x="48" y="48" text-anchor="middle">US caller</text>
+        <rect class="box" x="6" y="128" width="84" height="36" rx="6"/><text x="48" y="150" text-anchor="middle">Canada caller</text>
+        <rect class="box" x="120" y="77" width="84" height="36" rx="6"/><text x="162" y="99" text-anchor="middle">IVR menu</text>
+        <rect class="box" x="234" y="26" width="84" height="36" rx="6"/><text x="276" y="48" text-anchor="middle">US team</text>
+        <rect class="box" x="234" y="128" width="84" height="36" rx="6"/><text x="276" y="150" text-anchor="middle">Canada team</text>
+        <path class="ln" d="M90 44 L120 90"/><path class="ln" d="M90 146 L120 100"/><path class="ln" d="M204 88 L234 46"/>
+        <circle class="pkt" r="3.5" fill="var(--violet)"><animateMotion dur="2.4s" repeatCount="indefinite" path="M90 44 L120 90 L204 88 L234 46"/></circle>
+        <g id="g-before"><path class="bad" d="M204 100 C225 112 215 70 236 56"/><text x="162" y="182" text-anchor="middle" style="fill:var(--amber)">Canada → US team ✕</text>
+          <circle class="pkt" r="3.5" fill="var(--amber)"><animateMotion dur="2.4s" begin="0.6s" repeatCount="indefinite" path="M90 146 L120 100 L204 100 C225 112 215 70 236 56"/></circle></g>
+        <g id="g-after" hidden><path class="good" d="M204 102 L234 146"/><text x="162" y="182" text-anchor="middle" style="fill:var(--teal)">Canada → Canada team ✓</text>
+          <circle class="pkt" r="3.5" fill="var(--teal)"><animateMotion dur="2.4s" begin="0.6s" repeatCount="indefinite" path="M90 146 L120 100 L204 102 L234 146"/></circle></g>
+      </svg>
+    </div>
+    <div class="seg" id="rseg">
+      <button type="button" data-s="a" aria-pressed="true">Problem</button>
+      <button type="button" data-s="b" aria-pressed="false">What I did</button>
+      <button type="button" data-s="c" aria-pressed="false">Outcome</button>
+      <button type="button" data-s="d" aria-pressed="false">PM lens</button>
+    </div>
+    <div class="step" id="rstep"></div>
+  </div></section>
+
+  <!-- 5 QA -->
+  <section class="slide" id="s-qa" style="--a:var(--teal)"><div class="in">
+    <span class="kick">06 · Case 02 · Visibility</span>
+    <h2>A QA dashboard so quality is visible.</h2>
+    <p class="lead">I built it with Code Puppy. It shows each person's audit pass/fail results and the team's quality score. Try both views.</p>
+    <div class="seg" id="qview"><button type="button" data-q="assoc" aria-pressed="true">Associate view</button><button type="button" data-q="lead" aria-pressed="false">Lead view</button></div>
+    <div class="card qa" id="qa"></div>
+    <p class="note">Layout sketch with made-up sample values. Not real audit data.</p>
+    <div class="row"><button class="btn ghost" id="lensBtn" type="button">Show PM lens</button></div>
+    <div class="lensbox" id="qlens" hidden>Two audiences share one data source. I would interview both about the first thing they look for, then add trends and the most common failure reasons.</div>
+  </div></section>
+
+  <!-- 6 PROJECTS -->
+  <section class="slide" id="s-projects" style="--a:var(--violet)"><div class="in">
+    <span class="kick">07 · Data projects</span>
+    <h2>From raw records to a decision.</h2>
+    <div class="seg" id="pseg"><button type="button" data-p="churn" aria-pressed="true">Churn analysis</button><button type="button" data-p="stock" aria-pressed="false">Stock prediction</button></div>
+    <p class="lead" id="pq"></p>
+    <div class="pipe" id="pipe"></div>
+    <div class="card detail" id="pdetail" style="border-left-color:var(--violet)"></div>
+    <div class="row" id="pres"></div>
+  </div></section>
+
+  <!-- 7 ROADMAP -->
+  <section class="slide" id="s-roadmap" style="--a:var(--amber)"><div class="in">
+    <span class="kick">08 · All work</span>
+    <h2>What I have shipped.</h2>
+    <p class="lead">Tap a project to see what it was.</p>
+    <div class="acc" id="acc"></div>
+  </div></section>
+
+  <!-- 8 TOOLKIT -->
+  <section class="slide" id="s-toolkit" style="--a:var(--violet)"><div class="in">
+    <span class="kick">09 · Toolkit</span>
+    <h2>Pick a tool to see where I used it.</h2>
+    <div class="tools" id="tools"></div>
+    <div class="card detail" id="tdetail" style="border-left-color:var(--violet)"></div>
+    <p class="note">Education: B.Tech in Computer Science Engineering, Dayananda Sagar University, 2025. Certifications: Data Analytics (IBM), Excel Basics for Data Analysis (IBM), Statistics with SAS (Coursera).</p>
+  </div></section>
+
+  <!-- 9 FINALE -->
+  <section class="slide" id="s-finale" style="--a:var(--amber)"><div class="in">
+    <span class="kick">10 · Contact</span>
+    <h2>Thanks for flipping through.</h2>
+    <div class="card">
+      <p><b>Let's talk about product.</b></p>
+      <p class="muted" style="margin:4px 0 10px">I would love 15 minutes of feedback on this portfolio.</p>
+      <div class="row"><span class="email" id="email">shrawaniroy14@gmail.com</span><button class="btn ghost" id="copy" type="button">Copy email</button><button class="btn ghost" type="button" data-go="first">Back to start</button></div>
+    </div>
+  </div></section>
+</div>
+
+<div class="nav">
+  <button class="arrow" id="prev" type="button" aria-label="Previous page">←</button>
+  <div class="dots" id="dots" role="tablist" aria-label="Pages"></div>
+  <button class="arrow go" id="next" type="button" aria-label="Next page">→</button>
+</div>
+
+<div class="menu" id="menu" hidden>
+  <div class="mi">
+    <div class="row" style="justify-content:space-between"><h2 style="font-size:1.6rem">All pages</h2><button class="iconbtn" id="menuClose" type="button">Close</button></div>
+    <div class="mgrid" id="mgrid"></div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var EMAIL='shrawaniroy14@gmail.com';
+  var S=[['cover','Cover'],['about','How I work'],['experience','Experience'],['numbers','By the numbers'],['routing','Case 01 · Routing'],['qa','Case 02 · QA dashboard'],['projects','Data projects'],['roadmap','All work'],['toolkit','Toolkit'],['finale','Contact']];
+  var els=S.map(function(s){return document.getElementById('s-'+s[0])});
+  var cur=-1,$=function(id){return document.getElementById(id)};
+  function pad(n){return (n<10?'0':'')+n}
+
+  /* nav */
+  var dots=$('dots'),mg=$('mgrid');
+  S.forEach(function(s,i){
+    var d=document.createElement('button');d.type='button';d.setAttribute('aria-label',s[1]);d.title=s[1];d.addEventListener('click',function(){go(i)});dots.appendChild(d);
+    var m=document.createElement('button');m.type='button';m.innerHTML='<b>'+s[1]+'</b><span>Page '+pad(i+1)+'</span>';m.addEventListener('click',function(){closeMenu();go(i)});mg.appendChild(m);
+  });
+  function go(i){
+    i=Math.max(0,Math.min(S.length-1,i));if(i===cur)return;
+    els.forEach(function(e,k){e.classList.toggle('on',k===i);e.classList.toggle('prev',k<i)});
+    els[i].scrollTop=0;
+    var prev=cur;cur=i;
+    $('ttl').textContent=S[i][1];$('cnt').textContent=pad(i+1)+' / '+pad(S.length);
+    $('bar').style.width=((i+1)/S.length*100)+'%';
+    $('prev').disabled=i===0;$('next').disabled=i===S.length-1;
+    [].forEach.call(dots.children,function(d,k){d.setAttribute('aria-current',k===i?'true':'false')});
+    [].forEach.call(mg.children,function(d,k){d.setAttribute('aria-current',k===i?'true':'false')});
+    if(location.hash.slice(1)!==S[i][0])location.hash=S[i][0];
+    if(S[i][0]==='numbers')countUp();
+  }
+  $('prev').addEventListener('click',function(){go(cur-1)});
+  $('next').addEventListener('click',function(){go(cur+1)});
+  document.addEventListener('keydown',function(e){
+    if(!$('menu').hidden){if(e.key==='Escape')closeMenu();return}
+    if(e.key==='ArrowRight'||e.key==='PageDown')go(cur+1);
+    else if(e.key==='ArrowLeft'||e.key==='PageUp')go(cur-1);
+    else if(e.key==='Home')go(0);else if(e.key==='End')go(S.length-1);
+  });
+  var tx=0,ty=0;
+  $('stage').addEventListener('touchstart',function(e){tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
+  $('stage').addEventListener('touchend',function(e){
+    var dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;
+    if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5){go(cur+(dx<0?1:-1))}
+  },{passive:true});
+  function openMenu(){$('menu').hidden=false}function closeMenu(){$('menu').hidden=true}
+  $('menuBtn').addEventListener('click',openMenu);$('menuClose').addEventListener('click',closeMenu);
+  [].forEach.call(document.querySelectorAll('[data-go]'),function(b){b.addEventListener('click',function(){
+    var g=b.dataset.go;if(g==='next')go(cur+1);else if(g==='first')go(0);else if(g==='menu')openMenu();
+  })});
+  window.addEventListener('hashchange',function(){var i=S.map(function(s){return s[0]}).indexOf(location.hash.slice(1));if(i>-1)go(i)});
+
+  /* cover role rotator */
+  var roles=['resolution specialist','data storyteller','problem tracer','future product manager'],ri=0;
+  setInterval(function(){ri=(ri+1)%roles.length;var r=$('role');r.style.opacity=0;setTimeout(function(){r.textContent=roles[ri];r.style.opacity=1},250)},2400);
+
+  /* about loop */
+  var LOOP={
+    spot:['Spot','Canadian candidates kept landing in the US support queue. The same case twice was no longer a one-off.'],
+    trace:['Trace','I investigated user-reported issues in Workday and ServiceNow, created and tracked cases, and documented resolutions.'],
+    escalate:['Escalate','I coordinated with HR and operations teams to resolve complex queries, and escalated the routing problem until it was fixed.'],
+    measure:['Measure','I developed an internal QA dashboard showing individual audit pass/fail results and the overall team quality score.']
+  };
+  function loop(k){
+    [].forEach.call(document.querySelectorAll('.lp'),function(b){b.setAttribute('aria-pressed',b.dataset.k===k?'true':'false')});
+    $('loopDetail').innerHTML='<h4>'+LOOP[k][0]+'</h4><p class="muted">'+LOOP[k][1]+'</p>';
+  }
+  [].forEach.call(document.querySelectorAll('.lp'),function(b){b.addEventListener('click',function(){loop(b.dataset.k)})});
+  loop('spot');
+
+  /* experience */
+  function idx(id){return S.map(function(s){return s[0]}).indexOf(id)}
+  var XP=[
+    ['Handled inbound queries','Managed inbound queries from US associates and candidates, covering recruitment, onboarding, employee data and Workday access.'],
+    ['Investigated in the systems','Used Workday and ServiceNow to investigate user-reported issues, create and track cases, document resolutions and manage escalations.'],
+    ['Worked across teams','Coordinated with HR and operations teams to resolve complex queries and support recruitment and employee service workflows.'],
+    ['Fixed a routing problem','Identified an IVR routing issue that directed Canadian candidates to the US support team, escalated it and contributed to its resolution.','routing'],
+    ['Built a QA dashboard','Developed an internal team QA dashboard using Code Puppy, showing individual audit pass/fail results and overall team quality scores.','qa']
+  ];
+  var SK=[
+    ['Product and business',['User issue identification','Problem solving','Process improvement','Stakeholder coordination','Workflow documentation']],
+    ['Data and analytics',['SQL','Excel','Python','Power BI','Tableau','Data analysis','Data visualisation','KPI tracking']],
+    ['Database and enterprise tools',['MySQL','SQL Server','Workday','ServiceNow','Code Puppy']],
+    ['Technical foundation',['Python programming','Data modelling','Machine learning fundamentals']]
+  ];
+  function chips(a){return '<div class="chips">'+a.map(function(c){return '<span class="chip">'+c+'</span>'}).join('')+'</div>'}
+  function xr(k){
+    [].forEach.call(document.querySelectorAll('#xseg button'),function(x){x.setAttribute('aria-pressed',x.dataset.x===k?'true':'false')});
+    var h='';
+    if(k==='exp'){
+      h+='<div class="card"><span class="kick">Feb 2026 – Oct 2026</span><h3 style="font-size:1.35rem;margin:4px 0">Resolution Specialist</h3><p class="muted">Walmart Global Tech India, Bengaluru · US People Services</p><p style="margin-top:10px">A computer science graduate with experience in enterprise operations, user support and process improvement. I identify recurring user issues, investigate operational problems and coordinate cross-functional resolutions.</p></div>';
+      XP.forEach(function(x){h+='<div class="xi"><b>'+x[0]+'</b><p>'+x[1]+'</p>'+(x[2]?'<button class="btn" type="button" data-case="'+x[2]+'">See the case →</button>':'')+'</div>'});
+    }else if(k==='edu'){
+      h+='<div class="card"><span class="kick">2025</span><h3 style="font-size:1.3rem;margin:4px 0">B.Tech in Computer Science Engineering</h3><p class="muted">Dayananda Sagar University, Bengaluru, Karnataka</p><div style="margin-top:12px">'+chips(['Python programming','Data modelling','Machine learning fundamentals'])+'</div></div>';
+    }else if(k==='cert'){
+      [['Data Analytics','IBM'],['Excel Basics for Data Analysis','IBM'],['Statistics with SAS','Coursera']].forEach(function(c){h+='<div class="xi"><b>'+c[0]+'</b><p>'+c[1]+'</p></div>'});
+    }else{
+      SK.forEach(function(s){h+='<div class="card sg"><span class="kick">'+s[0]+'</span>'+chips(s[1])+'</div>'});
+    }
+    $('xbody').innerHTML=h;
+    [].forEach.call($('xbody').querySelectorAll('[data-case]'),function(b){b.addEventListener('click',function(){go(idx(b.dataset.case))})});
+  }
+  [].forEach.call(document.querySelectorAll('#xseg button'),function(b){b.addEventListener('click',function(){xr(b.dataset.x)})});
+  xr('exp');
+
+  /* numbers */
+  var T=[
+    {n:50000,suf:'+',l:'customer records',b:'Transformed with SQL Server ETL pipelines in the churn project.',c:'v'},
+    {n:4,suf:'',l:'Power BI dashboards',b:'Interactive views of churn trends across customer segments.',c:'v'},
+    {n:45000,suf:'',l:'stock records',b:'Five years of NIFTY 50 banking stock data, processed with Python and SQL.',c:'v'},
+    {n:2,suf:'',l:'deep learning models',b:'LSTM and GRU models for stock price prediction.',c:'v'},
+    {n:30,suf:'%',l:'churn identification efficiency',b:'Improvement reported in the churn project, using classification models.',c:'t',r:1},
+    {n:87,suf:'%',l:'prediction accuracy',b:'Accuracy reported in the stock prediction project for the LSTM and GRU models.',c:'t',r:1}
+  ];
+  var tw=$('tiles');
+  T.forEach(function(t){
+    var b=document.createElement('button');b.type='button';b.className='tile'+(t.c==='t'?' t':'');
+    b.innerHTML='<span class="num" data-n="'+t.n+'" data-s="'+t.suf+'">'+t.n.toLocaleString('en-US')+t.suf+'</span><span class="lab">'+t.l+'</span><span class="tap">'+(t.r?'Reported · tap':'Tap for source')+'</span>';
+    b.addEventListener('click',function(){
+      var f=b.classList.toggle('flip');b.querySelector('.lab').textContent=f?t.b:t.l;
+    });tw.appendChild(b);
+  });
+  function countUp(){
+    [].forEach.call(tw.querySelectorAll('.num'),function(el){
+      var n=+el.dataset.n,s=el.dataset.s,t0=null;
+      if(window.matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+      function f(ts){if(!t0)t0=ts;var p=Math.min(1,(ts-t0)/900),v=Math.round(n*(1-Math.pow(1-p,3)));el.textContent=v.toLocaleString('en-US')+(p>=1?s:'');if(p<1)requestAnimationFrame(f)}
+      requestAnimationFrame(f);
+    });
+  }
+
+  /* routing */
+  var vb=document.querySelectorAll('#vseg button');
+  [].forEach.call(vb,function(b){b.addEventListener('click',function(){
+    [].forEach.call(vb,function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
+    $('g-before').hidden=b.dataset.v!=='before';$('g-after').hidden=b.dataset.v!=='after';
+  })});
+  var R={a:'Canadian candidates calling in were sent by the IVR phone menu to the US support team. They reached the wrong team, and the US team received questions it could not own.',
+    b:'I recognised the pattern as a routing fault, not a caller mistake. I documented the cases, escalated the problem and stayed with it until it was resolved.',
+    c:'The routing issue was resolved, and I contributed to the fix.',
+    d:'Wrong-queue contacts cost candidates and support teams time. I would track re-routes per region as an early metric and write a spec for region-aware routing.'};
+  var rb=document.querySelectorAll('#rseg button');
+  function rs(k){[].forEach.call(rb,function(x){x.setAttribute('aria-pressed',x.dataset.s===k?'true':'false')});var e=$('rstep');e.textContent=R[k];e.className='step'+(k==='d'?' lensbox':'')}
+  [].forEach.call(rb,function(b){b.addEventListener('click',function(){rs(b.dataset.s)})});rs('a');
+
+  /* qa */
+  var Q=[{n:'Associate 1',r:[1,1,1,1,0]},{n:'Associate 2',r:[1,0,1,1,0]},{n:'Associate 3',r:[1,1,1,1,1]}],qv='assoc',qa=0;
+  function sum(a){return a.reduce(function(x,y){return x+y},0)}
+  function runs(r){return '<span class="runs">'+r.map(function(v){return '<i class="'+(v?'':'f')+'"></i>'}).join('')+'</span>'}
+  function qr(){
+    var h='',qb=document.querySelectorAll('#qview button');
+    [].forEach.call(qb,function(x){x.setAttribute('aria-pressed',x.dataset.q===qv?'true':'false')});
+    if(qv==='assoc'){
+      h+='<div class="seg">'+Q.map(function(q,i){return '<button type="button" data-a="'+i+'" aria-pressed="'+(i===qa)+'">'+q.n+'</button>'}).join('')+'</div>';
+      var q=Q[qa],p=sum(q.r);
+      h+='<div class="qrow" style="grid-template-columns:1fr auto"><span>Last 5 audits</span><span class="mono">'+p+' of 5 passed</span></div>'+runs(q.r);
+      h+='<div class="meter"><span style="width:'+(p/5*100)+'%"></span></div>';
+    }else{
+      var tot=0;Q.forEach(function(q){tot+=sum(q.r)});var pct=Math.round(tot/15*100);
+      h+='<div class="row" style="justify-content:space-between"><span class="muted">Team quality score</span><span class="big" style="color:var(--teal)">'+pct+'%</span></div><div class="meter"><span style="width:'+pct+'%"></span></div>';
+      Q.forEach(function(q){h+='<div class="qrow"><span>'+q.n+'</span>'+runs(q.r)+'<span class="mono">'+sum(q.r)+'/5</span></div>'});
+    }
+    $('qa').innerHTML=h;
+    [].forEach.call($('qa').querySelectorAll('[data-a]'),function(b){b.addEventListener('click',function(){qa=+b.dataset.a;qr()})});
+  }
+  [].forEach.call(document.querySelectorAll('#qview button'),function(b){b.addEventListener('click',function(){qv=b.dataset.q;qr()})});
+  qr();
+  $('lensBtn').addEventListener('click',function(){var l=$('qlens');l.hidden=!l.hidden;this.textContent=l.hidden?'Show PM lens':'Hide PM lens'});
+
+  /* projects */
+  var P={
+    churn:{q:'Which customers are likely to leave, and what do they have in common?',st:[
+      ['SQL Server ETL','50,000+ records','I processed and transformed 50,000+ customer records using SQL Server ETL pipelines.'],
+      ['Clean and engineer','Pandas, NumPy','Data cleaning and feature engineering in Python prepared the records for modelling.'],
+      ['Classify','churn risk','Classification models predicted which customers were at risk of churning.'],
+      ['Power BI','4 dashboards','Four interactive dashboards analysed churn trends across customer segments.']],
+      res:['30% improvement in churn identification efficiency, as reported in the project']},
+    stock:{q:'Can five years of NIFTY 50 banking stock data support short-term price prediction?',st:[
+      ['Collect','45,000 records','I collected and processed five years of NIFTY 50 banking stock data with Python and SQL.'],
+      ['Explore','EDA','Exploratory analysis identified seasonal patterns and volatility trends.'],
+      ['Model','LSTM + GRU','I developed LSTM and GRU deep learning models for price prediction.'],
+      ['Visualise','dashboards','Dashboards communicated the prediction outputs as data-driven investment insights.']],
+      res:['87% prediction accuracy, as reported in the project']}
+  },pk='churn',ps=0;
+  function pr(){
+    var p=P[pk];$('pq').textContent=p.q;
+    [].forEach.call(document.querySelectorAll('#pseg button'),function(x){x.setAttribute('aria-pressed',x.dataset.p===pk?'true':'false')});
+    $('pipe').innerHTML=p.st.map(function(s,i){return '<button class="stg" type="button" data-i="'+i+'" aria-pressed="'+(i===ps)+'"><b>'+s[0]+'</b><span>'+s[1]+'</span></button>'}).join('');
+    $('pdetail').innerHTML='<h4>'+p.st[ps][0]+'</h4><p class="muted">'+p.st[ps][2]+'</p>';
+    $('pres').innerHTML=p.res.map(function(r){return '<span class="chip rep">'+r+'</span>'}).join('');
+    [].forEach.call(document.querySelectorAll('.stg'),function(b){b.addEventListener('click',function(){ps=+b.dataset.i;pr()})});
+  }
+  [].forEach.call(document.querySelectorAll('#pseg button'),function(b){b.addEventListener('click',function(){pk=b.dataset.p;ps=0;pr()})});
+  pr();
+
+  /* roadmap */
+  var RM=[
+    {s:'shipped',t:'IVR routing fix',m:'Case 01',d:'Found the routing fault, escalated it and contributed to the resolution.'},
+    {s:'shipped',t:'Team QA dashboard',m:'Case 02',d:'Pass/fail per person and a team quality score, built with Code Puppy.'},
+    {s:'shipped',t:'Churn analysis',m:'Data project',d:'SQL Server ETL, Python feature engineering, classifiers and four Power BI dashboards.'},
+    {s:'shipped',t:'Stock price prediction',m:'Data project',d:'LSTM and GRU models on five years of NIFTY 50 banking data.'},
+  ],rf='all',open=-1;
+  function rr(){
+    [].forEach.call(document.querySelectorAll('#rf button'),function(x){x.setAttribute('aria-pressed',x.dataset.f===rf?'true':'false')});
+    var h='';
+    RM.forEach(function(r,i){
+      if(rf!=='all'&&r.s!==rf)return;
+      var o=open===i;
+      h+='<div class="ai '+(r.s==='planned'?'plan':'')+'"><button type="button" data-i="'+i+'" aria-expanded="'+o+'"><span style="display:flex;align-items:center;min-width:0"><span class="st '+(r.s==='planned'?'p':'s')+'">'+(r.s==='planned'?'Planned':'Shipped')+'</span><b>'+r.t+'</b></span><span>'+r.m+' '+(o?'−':'+')+'</span></button>';
+      if(o)h+='<div class="body">'+(r.s==='planned'?'<p><b>Why it matters</b><br>'+r.why+'</p><p><b>Deliverable</b><br>'+r.del+'</p>':'<p class="muted">'+r.d+'</p>')+'</div>';
+      h+='</div>';
+    });
+    $('acc').innerHTML=h;
+    [].forEach.call($('acc').querySelectorAll('button[data-i]'),function(b){b.addEventListener('click',function(){var i=+b.dataset.i;open=open===i?-1:i;rr()})});
+  }
+  [].forEach.call(document.querySelectorAll('#rf button'),function(b){b.addEventListener('click',function(){rf=b.dataset.f;open=-1;rr()})});
+  rr();
+
+  /* tools */
+  var TL={
+    'SQL':['Churn analysis (SQL Server ETL)','Stock prediction (data processing)','IBM Data Analytics'],
+    'Python':['Churn analysis (Pandas, NumPy)','Stock prediction (LSTM, GRU)'],
+    'Power BI':['Churn analysis: four dashboards'],
+    'Tableau':['Listed skill: data visualisation'],
+    'Excel':['IBM Excel Basics for Data Analysis','Listed skill'],
+    'SQL Server':['Churn analysis ETL pipelines'],
+    'MySQL':['Listed skill: databases'],
+    'Workday':['Daily case work: recruitment, onboarding, employee data, access'],
+    'ServiceNow':['Creating and tracking cases, documenting resolutions, managing escalations'],
+    'Code Puppy':['The internal team QA dashboard'],
+    'Machine learning':['Classification models in the churn project','Foundations: machine learning fundamentals'],
+    'SAS':['Statistics with SAS (Coursera)']
+  },tk=null;
+  function tr(){
+    var h='';Object.keys(TL).forEach(function(k){h+='<button class="tool'+(tk&&tk!==k?' dim':'')+'" type="button" data-k="'+k+'" aria-pressed="'+(tk===k)+'">'+k+'</button>'});
+    $('tools').innerHTML=h;
+    $('tdetail').innerHTML=tk?'<h4>'+tk+'</h4><div class="where">'+TL[tk].map(function(w){return '<span class="chip">'+w+'</span>'}).join('')+'</div>':'<p class="muted">Tap any tool above.</p>';
+    [].forEach.call($('tools').querySelectorAll('button'),function(b){b.addEventListener('click',function(){tk=tk===b.dataset.k?null:b.dataset.k;tr()})});
+  }
+  tr();
+
+  /* copy */
+  var cb=$('copy');
+  cb.addEventListener('click',function(){
+    function sel(){var r=document.createRange();r.selectNodeContents($('email'));var s=getSelection();s.removeAllRanges();s.addRange(r)}
+    try{navigator.clipboard.writeText(EMAIL).then(function(){cb.textContent='Copied';setTimeout(function(){cb.textContent='Copy email'},1600)},sel)}catch(e){sel()}
+  });
+
+  var start=S.map(function(s){return s[0]}).indexOf(location.hash.slice(1));
+  go(start>-1?start:0);
+})();
+</script>
