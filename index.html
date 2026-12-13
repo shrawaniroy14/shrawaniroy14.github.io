@@ -1,5 +1,5 @@
 <title>Shrawani's portfolio</title>
-<meta name="claude:search" content="Full-screen interactive slideshow portfolio of Shrawani, a computer science graduate and Walmart Global Tech resolution specialist moving into product management. Nine swipeable pages: cover, how she works, numbers, routing case study, QA dashboard, data projects, project roadmap, toolkit and a contact page. Also called a PM portfolio deck.">
+<meta name="claude:search" content="Full-screen interactive slideshow portfolio of Shrawani, a computer science graduate and Walmart Global Tech resolution specialist moving into product management. Ten swipeable pages: cover, how she works, experience with education and certifications, numbers, routing case study, QA dashboard, data projects, all work summary, toolkit and a contact page. Also called a PM portfolio deck.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap">
 <style>
@@ -170,6 +170,13 @@ h2{font-size:clamp(1.7rem,6.2vw,2.8rem);letter-spacing:-.02em}
 .fact .tie{color:var(--amber);font-size:.9rem}
 .email{font:500 .9rem var(--f-mono);word-break:break-all;user-select:all}
 
+.xp{display:flex;flex-direction:column;gap:10px}
+.xi{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--teal);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:4px}
+.xi b{font:700 1rem var(--f-display)}
+.xi p{color:var(--muted);font-size:.9rem}
+.xi .btn{align-self:flex-start;margin-top:6px;padding:6px 12px;font-size:.8rem}
+.sg{display:flex;flex-direction:column;gap:8px}
+.sg .chips{display:flex;flex-wrap:wrap;gap:6px}
 @media (max-width:520px){.qrow{grid-template-columns:78px 1fr auto}.runs i{width:16px;height:16px}.stg::after{display:none}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.pkt{display:none}}
 </style>
@@ -208,9 +215,22 @@ h2{font-size:clamp(1.7rem,6.2vw,2.8rem);letter-spacing:-.02em}
     <div class="card detail" id="loopDetail"></div>
   </div></section>
 
-  <!-- 3 NUMBERS -->
+  <!-- 3 EXPERIENCE -->
+  <section class="slide" id="s-experience" style="--a:var(--teal)"><div class="in">
+    <span class="kick">03 · Experience</span>
+    <h2>The full picture, in one place.</h2>
+    <div class="seg" id="xseg">
+      <button type="button" data-x="exp" aria-pressed="true">Experience</button>
+      <button type="button" data-x="edu" aria-pressed="false">Education</button>
+      <button type="button" data-x="cert" aria-pressed="false">Certifications</button>
+      <button type="button" data-x="skills" aria-pressed="false">Skills</button>
+    </div>
+    <div class="xp" id="xbody"></div>
+  </div></section>
+
+  <!-- 4 NUMBERS -->
   <section class="slide" id="s-numbers" style="--a:var(--violet)"><div class="in">
-    <span class="kick">03 · By the numbers</span>
+    <span class="kick">04 · By the numbers</span>
     <h2>The scale of what I have worked with.</h2>
     <p class="lead">Tap a tile to see where the number comes from.</p>
     <div class="tiles" id="tiles"></div>
@@ -218,7 +238,7 @@ h2{font-size:clamp(1.7rem,6.2vw,2.8rem);letter-spacing:-.02em}
 
   <!-- 4 ROUTING -->
   <section class="slide" id="s-routing" style="--a:var(--teal)"><div class="in">
-    <span class="kick">04 · Case 01 · Routing</span>
+    <span class="kick">05 · Case 01 · Routing</span>
     <h2>Canadian candidates kept reaching the US team.</h2>
     <div class="dg">
       <div class="seg" id="vseg" style="margin-bottom:8px">
@@ -250,7 +270,7 @@ h2{font-size:clamp(1.7rem,6.2vw,2.8rem);letter-spacing:-.02em}
 
   <!-- 5 QA -->
   <section class="slide" id="s-qa" style="--a:var(--teal)"><div class="in">
-    <span class="kick">05 · Case 02 · Visibility</span>
+    <span class="kick">06 · Case 02 · Visibility</span>
     <h2>A QA dashboard so quality is visible.</h2>
     <p class="lead">I built it with Code Puppy. It shows each person's audit pass/fail results and the team's quality score. Try both views.</p>
     <div class="seg" id="qview"><button type="button" data-q="assoc" aria-pressed="true">Associate view</button><button type="button" data-q="lead" aria-pressed="false">Lead view</button></div>
@@ -262,7 +282,7 @@ h2{font-size:clamp(1.7rem,6.2vw,2.8rem);letter-spacing:-.02em}
 
   <!-- 6 PROJECTS -->
   <section class="slide" id="s-projects" style="--a:var(--violet)"><div class="in">
-    <span class="kick">06 · Data projects</span>
+    <span class="kick">07 · Data projects</span>
     <h2>From raw records to a decision.</h2>
     <div class="seg" id="pseg"><button type="button" data-p="churn" aria-pressed="true">Churn analysis</button><button type="button" data-p="stock" aria-pressed="false">Stock prediction</button></div>
     <p class="lead" id="pq"></p>
@@ -273,15 +293,15 @@ h2{font-size:clamp(1.7rem,6.2vw,2.8rem);letter-spacing:-.02em}
 
   <!-- 7 ROADMAP -->
   <section class="slide" id="s-roadmap" style="--a:var(--amber)"><div class="in">
-    <span class="kick">07 · PM roadmap</span>
-    <h2>What I shipped, and what I am adding next.</h2>
-    <div class="seg" id="rf"><button type="button" data-f="all" aria-pressed="true">All</button><button type="button" data-f="shipped" aria-pressed="false">Shipped</button><button type="button" data-f="planned" aria-pressed="false">Planned</button></div>
+    <span class="kick">08 · All work</span>
+    <h2>What I have shipped.</h2>
+    <p class="lead">Tap a project to see what it was.</p>
     <div class="acc" id="acc"></div>
   </div></section>
 
   <!-- 8 TOOLKIT -->
   <section class="slide" id="s-toolkit" style="--a:var(--violet)"><div class="in">
-    <span class="kick">08 · Toolkit</span>
+    <span class="kick">09 · Toolkit</span>
     <h2>Pick a tool to see where I used it.</h2>
     <div class="tools" id="tools"></div>
     <div class="card detail" id="tdetail" style="border-left-color:var(--violet)"></div>
@@ -290,7 +310,7 @@ h2{font-size:clamp(1.7rem,6.2vw,2.8rem);letter-spacing:-.02em}
 
   <!-- 9 FINALE -->
   <section class="slide" id="s-finale" style="--a:var(--amber)"><div class="in">
-    <span class="kick">09 · Contact</span>
+    <span class="kick">10 · Contact</span>
     <h2>Thanks for flipping through.</h2>
     <div class="card">
       <p><b>Let's talk about product.</b></p>
@@ -316,7 +336,7 @@ h2{font-size:clamp(1.7rem,6.2vw,2.8rem);letter-spacing:-.02em}
 <script>
 (function(){
   var EMAIL='shrawaniroy14@gmail.com';
-  var S=[['cover','Cover'],['about','How I work'],['numbers','By the numbers'],['routing','Case 01 · Routing'],['qa','Case 02 · QA dashboard'],['projects','Data projects'],['roadmap','PM roadmap'],['toolkit','Toolkit'],['finale','Contact']];
+  var S=[['cover','Cover'],['about','How I work'],['experience','Experience'],['numbers','By the numbers'],['routing','Case 01 · Routing'],['qa','Case 02 · QA dashboard'],['projects','Data projects'],['roadmap','All work'],['toolkit','Toolkit'],['finale','Contact']];
   var els=S.map(function(s){return document.getElementById('s-'+s[0])});
   var cur=-1,$=function(id){return document.getElementById(id)};
   function pad(n){return (n<10?'0':'')+n}
@@ -379,6 +399,41 @@ h2{font-size:clamp(1.7rem,6.2vw,2.8rem);letter-spacing:-.02em}
   [].forEach.call(document.querySelectorAll('.lp'),function(b){b.addEventListener('click',function(){loop(b.dataset.k)})});
   loop('spot');
 
+  /* experience */
+  function idx(id){return S.map(function(s){return s[0]}).indexOf(id)}
+  var XP=[
+    ['Handled inbound queries','Managed inbound queries from US associates and candidates, covering recruitment, onboarding, employee data and Workday access.'],
+    ['Investigated in the systems','Used Workday and ServiceNow to investigate user-reported issues, create and track cases, document resolutions and manage escalations.'],
+    ['Worked across teams','Coordinated with HR and operations teams to resolve complex queries and support recruitment and employee service workflows.'],
+    ['Fixed a routing problem','Identified an IVR routing issue that directed Canadian candidates to the US support team, escalated it and contributed to its resolution.','routing'],
+    ['Built a QA dashboard','Developed an internal team QA dashboard using Code Puppy, showing individual audit pass/fail results and overall team quality scores.','qa']
+  ];
+  var SK=[
+    ['Product and business',['User issue identification','Problem solving','Process improvement','Stakeholder coordination','Workflow documentation']],
+    ['Data and analytics',['SQL','Excel','Python','Power BI','Tableau','Data analysis','Data visualisation','KPI tracking']],
+    ['Database and enterprise tools',['MySQL','SQL Server','Workday','ServiceNow','Code Puppy']],
+    ['Technical foundation',['Python programming','Data modelling','Machine learning fundamentals']]
+  ];
+  function chips(a){return '<div class="chips">'+a.map(function(c){return '<span class="chip">'+c+'</span>'}).join('')+'</div>'}
+  function xr(k){
+    [].forEach.call(document.querySelectorAll('#xseg button'),function(x){x.setAttribute('aria-pressed',x.dataset.x===k?'true':'false')});
+    var h='';
+    if(k==='exp'){
+      h+='<div class="card"><span class="kick">Feb 2026 – Oct 2026</span><h3 style="font-size:1.35rem;margin:4px 0">Resolution Specialist</h3><p class="muted">Walmart Global Tech India, Bengaluru · US People Services</p><p style="margin-top:10px">A computer science graduate with experience in enterprise operations, user support and process improvement. I identify recurring user issues, investigate operational problems and coordinate cross-functional resolutions.</p></div>';
+      XP.forEach(function(x){h+='<div class="xi"><b>'+x[0]+'</b><p>'+x[1]+'</p>'+(x[2]?'<button class="btn" type="button" data-case="'+x[2]+'">See the case →</button>':'')+'</div>'});
+    }else if(k==='edu'){
+      h+='<div class="card"><span class="kick">2025</span><h3 style="font-size:1.3rem;margin:4px 0">B.Tech in Computer Science Engineering</h3><p class="muted">Dayananda Sagar University, Bengaluru, Karnataka</p><div style="margin-top:12px">'+chips(['Python programming','Data modelling','Machine learning fundamentals'])+'</div></div>';
+    }else if(k==='cert'){
+      [['Data Analytics','IBM'],['Excel Basics for Data Analysis','IBM'],['Statistics with SAS','Coursera']].forEach(function(c){h+='<div class="xi"><b>'+c[0]+'</b><p>'+c[1]+'</p></div>'});
+    }else{
+      SK.forEach(function(s){h+='<div class="card sg"><span class="kick">'+s[0]+'</span>'+chips(s[1])+'</div>'});
+    }
+    $('xbody').innerHTML=h;
+    [].forEach.call($('xbody').querySelectorAll('[data-case]'),function(b){b.addEventListener('click',function(){go(idx(b.dataset.case))})});
+  }
+  [].forEach.call(document.querySelectorAll('#xseg button'),function(b){b.addEventListener('click',function(){xr(b.dataset.x)})});
+  xr('exp');
+
   /* numbers */
   var T=[
     {n:50000,suf:'+',l:'customer records',b:'Transformed with SQL Server ETL pipelines in the churn project.',c:'v'},
@@ -414,7 +469,7 @@ h2{font-size:clamp(1.7rem,6.2vw,2.8rem);letter-spacing:-.02em}
   var R={a:'Canadian candidates calling in were sent by the IVR phone menu to the US support team. They reached the wrong team, and the US team received questions it could not own.',
     b:'I recognised the pattern as a routing fault, not a caller mistake. I documented the cases, escalated the problem and stayed with it until it was resolved.',
     c:'The routing issue was resolved, and I contributed to the fix.',
-    d:'Wrong-queue contacts cost candidates and support teams time. I would track re-routes per region as an early metric and write a spec for region-aware routing. See the roadmap page.'};
+    d:'Wrong-queue contacts cost candidates and support teams time. I would track re-routes per region as an early metric and write a spec for region-aware routing.'};
   var rb=document.querySelectorAll('#rseg button');
   function rs(k){[].forEach.call(rb,function(x){x.setAttribute('aria-pressed',x.dataset.s===k?'true':'false')});var e=$('rstep');e.textContent=R[k];e.className='step'+(k==='d'?' lensbox':'')}
   [].forEach.call(rb,function(b){b.addEventListener('click',function(){rs(b.dataset.s)})});rs('a');
@@ -475,11 +530,6 @@ h2{font-size:clamp(1.7rem,6.2vw,2.8rem);letter-spacing:-.02em}
     {s:'shipped',t:'Team QA dashboard',m:'Case 02',d:'Pass/fail per person and a team quality score, built with Code Puppy.'},
     {s:'shipped',t:'Churn analysis',m:'Data project',d:'SQL Server ETL, Python feature engineering, classifiers and four Power BI dashboards.'},
     {s:'shipped',t:'Stock price prediction',m:'Data project',d:'LSTM and GRU models on five years of NIFTY 50 banking data.'},
-    {s:'planned',t:'PRD: region-aware call routing',m:'Weekend',why:'Shows I can go from a problem to a specified solution.',del:'A two-page PRD with users, success metrics, scope and risks.'},
-    {s:'planned',t:'Support quality metric tree',m:'2 hours',why:'Shows I can choose metrics and defend the choice.',del:'One page: a north-star metric, supporting metrics and guardrails for the QA dashboard.'},
-    {s:'planned',t:'Teardown: application status experience',m:'Weekend',why:'Shows discovery and prioritisation.',del:'Three problems, who each hurts, and a ranked fix list with reasoning.'},
-    {s:'planned',t:'Figma prototype: self-serve status page',m:'Weekend',why:'Shows I can design a solution and plan to test it.',del:'One clickable screen and a short test plan.'},
-    {s:'planned',t:'Churn: what I would ship',m:'2 hours',why:'Shows I can turn analysis into a product decision.',del:'An early-warning flag spec with an experiment plan to measure impact.'}
   ],rf='all',open=-1;
   function rr(){
     [].forEach.call(document.querySelectorAll('#rf button'),function(x){x.setAttribute('aria-pressed',x.dataset.f===rf?'true':'false')});
